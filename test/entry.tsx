@@ -37,3 +37,10 @@ createRoot(wh).render(<>
   <WaitPanel title="正在撰写文稿" stages={['一', '二', '三', '四']} expectedSeconds={4} notes={['a', 'b']} />
   <div id="wait2"><WaitPanel title="Recording" lang="en" progress={0.5} detail="6 of 12" onCancel={() => { document.body.dataset.cancelled = '1' }} /></div>
 </>)
+
+// WhatsNew: mounted by the suite at the end (it opens a modal that takes focus).
+import { WhatsNew } from '../src/index'
+;(window as unknown as { mountNews: (ttl: number) => void }).mountNews = (ttl: number) => {
+  const nh = document.createElement('div'); document.body.appendChild(nh)
+  createRoot(nh).render(<WhatsNew id="t1" until={Date.now() + ttl} notes={[{ title: '学员：选名字', body: 'b', illustration: '/x.svg' }]} />)
+}

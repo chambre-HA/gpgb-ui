@@ -2,6 +2,10 @@
 
 Versions follow semver while 0.x: **minor** = new components or token changes that may shift appearance, **patch** = fixes. Apps pin with `^0.x.0`.
 
+## 0.7.0
+- **`<WhatsNew>`**: a one-off 新功能 modal announcing a feature for a set time (`until`), up to 3 notes each with an illustration; 不再显示 ticked by default, remembered as `gpgb.news.<id>`. New labels `whatsNew`, `dontShowAgain`, `gotIt`. From gpgb-dingke's roster / 签到 announcement.
+- **Illustrations**: `ds-illus` (`-sm` `-lg` `-ink`) and `<Illustration>` tint a one-colour line drawing with `accent-text` through a mask. Source and rules ("Illustrations" in `DESIGN_SYSTEM.md`): Koboyo's Original style, as on gpgb.app. Starter drawings in `assets/illustrations/` (`@vibeuncle/gpgb-ui/illustrations/*`): `roll-call`, `clipboard`.
+
 ## 0.6.0
 - **App guides:** an "App guides (how-to page + deck)" section in `DESIGN_SYSTEM.md` (summary in `DESIGN.md`): screenshot size and data, numbered markers in the screenshot's CSS px shared by the page and the deck, one step = one marker, layouts (screen + steps, two screens, anatomy, flow, desktop, tips, note band), cover, voice, and how to build and check the deck. Learnt from gpgb-dingke's 主持人指南.
 - **`decks/guide-kit.cjs`** (`@vibeuncle/gpgb-ui/decks/guide-kit.cjs`): a pptxgenjs kit for those decks, with the tokens, cover and content layouts, logo, and `phone`, `shotCard`, `dot`, `stepsWithMarkers`, `note`, `flow`, `legend`, `iconList`, `tips`, `heroShots`, `useShots` (reads the page's webp screenshots). Node only; the caller brings pptxgenjs, react, react-dom, sharp and react-icons. No CSS or component changes.

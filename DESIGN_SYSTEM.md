@@ -65,9 +65,17 @@ Use as Tailwind utilities: `bg-paper text-ink-soft border-border-soft`. No raw h
 | Empty state | `ds-empty` / `<EmptyState>` | Serif title, hint, one action. |
 | Skeleton/Spinner | `ds-skeleton`, `ds-spinner` | Skeleton mirrors final layout; spinner only for <3s waits. |
 | Long wait | `ds-wait` / `<WaitPanel title stages progress expectedSeconds detail notes onCancel>` | Waits over ~3s (AI writing, recording, rendering). An ensō ring fills with real `progress` or a time estimate (slows near the end, stops at 92%, says "比平时久一点" past 1.25× `expectedSeconds`); a circle breathes 4s in / 4s out with 吸 / 呼; named `stages` tick off; `notes` change once per breath. Replaces the button that started the work, so only one thing is spinning. Announces the title + current stage politely, never the clock. |
+| What's new | `<WhatsNew id until notes>` | A one-off note announcing a feature, on the page people land on, for about a week (`until`, ms; end of day Singapore). Title 新功能, up to 3 notes, each an illustration (`Illustration`, below) beside a bold title (who it's for: 学员： / 主持人：) and one or two plain sentences on what to tap. Footer: 不再显示 checkbox, **ticked by default**, then primary 知道了; any close (button, ✕, backdrop, Esc) remembers it when ticked (`localStorage` `gpgb.news.<id>`). New announcement = new `id`. Not for errors or anything people must act on. |
 | Table | `ds-table` | Hairline rows, hover `paper-deep`. |
 | Header | `ds-header` / `<SiteHeader>` | Graphic logo `assets/logo/daoshang-horizontal-mark-dark.png` (h-6, `brand-logo` flips it light in dark mode; also `…-bare-dark.png` without the brush mark) + a 1px vertical hairline (`ds-brand-divider`, 20px tall, `border-strong` at 55%) + serif app title + right-aligned actions. The divider separates the brand mark from the app name because the mark is lettering; it shows only when there is an app title. Copy the file into the app's `public/logo/`. |
 | Link | `ds-link` | Soft ink, accent + underline on hover. |
+
+## Illustrations
+Bigger than an icon, for a feature note, an empty state, an onboarding or guide card, a landing section: the one-colour line drawings gpgb.app uses.
+- **Source**: [Koboyo icons](https://koboyo.com/icons), **Original style** only (hand-drawn line, people and objects), so every app's drawings match. Free for commercial use, no attribution. Search on the site; or from the shell, the search shards are `https://koboyo.com/icons/data/search/v1/<first letters>.json` and each drawing is `https://koboyo.com/icons/svg/<slug>.svg`.
+- **Shipped here**: `assets/illustrations/` (`@vibeuncle/gpgb-ui/illustrations/<name>.svg`): `roll-call` (raising-hand-answer: pick yourself / take part), `clipboard` (volunteer-clipboard: sign-in, checklist, attendance). Add a drawing here once a second app uses it; until then keep it in the app's `public/illustrations/`. Name files for their meaning in our apps, and note the Koboyo slug here.
+- **Use**: copy the SVG into `public/`, then `<Illustration src="/illustrations/roll-call.svg" />` or `<span class="ds-illus" style="--illus:url(/illustrations/roll-call.svg)">`. The mask tints it `accent-text` (both themes; `ds-illus-ink` = `currentColor`), whatever colour the file has. Sizes: `ds-illus-sm` 48px (lists), default 72px (notes, cards), `ds-illus-lg` 120px (empty states, heroes).
+- **Don't**: mix in other illustration sets, filled or multi-colour drawings, emoji or AI pictures in their place; put more than one illustration per card or note; use one as the only label for something.
 
 ## Motion
 Principle: calm, physical, short. Things settle into place like paper on a bulletin board; the single flourish is the **seal stamp**.
@@ -155,7 +163,7 @@ Code: `labels.zh` / `labels.en` (and `t(lang, key)`) hold the standard strings (
 - Contrast: text meets AA in both themes (see the Contrast table in the style guide). Known gap: white on orange fills is 2.5:1 in light (3.4:1 on hover), below AA. Accepted to keep greatpath-draw's look: keep those labels 14px+ medium weight and never let them carry meaning alone. Dark mode uses ink on orange (7.8:1) because white would be 2.1:1. Orange as text uses `accent-text`. `ink-faint` is for paper/surface only, not `paper-deep`. Form-control edges use `border-strong` (3:1+); focus rings use `focus`.
 - Touch: coarse pointers get 16px inputs (stops iOS zoom) and 44px min button height. No tap highlight/300ms delay.
 - Semantics: dialogs `role=dialog aria-modal` with focus trap and restore; menus `role=menu/menuitem(radio)` with roving arrow keys; tabs `role=tablist/tab/aria-selected`; toggle groups `aria-pressed`; nav `aria-current="page"`, steps `aria-current="step"`; toasts `status`/`alert`; closed sheets are `inert`; icons that carry meaning have labels.
-- Icons: Lucide, 16–20px, stroke 2, inherit `currentColor`.
+- Icons: Lucide, 16–20px, stroke 2, inherit `currentColor`. Larger pictures are illustrations (next section), always decorative (`aria-hidden`).
 
 ## Using it in an app
 ```bash

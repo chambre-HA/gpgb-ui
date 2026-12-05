@@ -415,6 +415,16 @@
 }
 [data-theme='dark'] .brand-logo { filter: brightness(0) invert(1); opacity: 0.85; }
 
+/* Illustrations: one-colour line drawings (Koboyo original style, see DESIGN_SYSTEM.md), tinted through a mask. */
+.ds-illus {
+  display: block; flex-shrink: 0; width: 4.5rem; height: 4.5rem;
+  background: var(--color-accent-text);
+  -webkit-mask: var(--illus) center / contain no-repeat; mask: var(--illus) center / contain no-repeat;
+}
+.ds-illus-sm { width: 3rem; height: 3rem; }
+.ds-illus-lg { width: 7.5rem; height: 7.5rem; }
+.ds-illus-ink { background: currentColor; }
+
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modal-in { from { opacity: 0; transform: scale(0.97) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @keyframes entry-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }

@@ -63,6 +63,16 @@ const $$ = s => [...document.querySelectorAll(s)]
     ok('wait: breath cue in zh', w1.querySelector('.ds-wait-cue').textContent === '吸')
     w2.querySelector('button').click(); ok('wait: cancel fires', document.body.dataset.cancelled === '1')
     ok('wait: stages advance with time', await until(() => w1.querySelector('[aria-current=step]')?.textContent !== '一', 4000))
+    localStorage.removeItem('gpgb.news.t1')
+    window.mountNews(-1); await wait(150)
+    ok('news: past until stays closed', !document.querySelector('.ds-modal'))
+    window.mountNews(60000)
+    ok('news: opens with title 新功能', await until(() => document.querySelector('.ds-modal h2')?.textContent === '新功能'))
+    const nm = document.querySelector('.ds-modal')
+    ok('news: 不再显示 ticked by default', nm.querySelector('input[type=checkbox]').checked)
+    ok('news: illustration masked + hidden', nm.querySelector('.ds-illus').style.getPropertyValue('--illus').includes('/x.svg') && nm.querySelector('.ds-illus').getAttribute('aria-hidden') === 'true')
+    ;[...nm.querySelectorAll('button')].find(b => b.textContent === '知道了').click()
+    ok('news: close remembers it', await until(() => !document.querySelector('.ds-modal')) && !!localStorage.getItem('gpgb.news.t1'))
   } catch (e) { R.push('FAIL error: ' + e.message) }
   document.getElementById('o').textContent = R.join('\n'); document.title = 'done'
 })()

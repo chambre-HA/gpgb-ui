@@ -42,6 +42,7 @@
     "./fonts.css": "./styles/fonts.css",
     "./styles.css": "./styles/index.css",
     "./logo/*": "./assets/logo/*",
+    "./illustrations/*": "./assets/illustrations/*",
     "./decks/*": "./decks/*"
   },
   "peerDependencies": {

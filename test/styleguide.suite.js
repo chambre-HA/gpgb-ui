@@ -9,6 +9,8 @@ f.onload = async () => {
     const key = (k, sh) => d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, shiftKey: !!sh }))
     const wsBtn = d.querySelector('[data-menu] [aria-haspopup]'); wsBtn.focus(); wsBtn.click(); await wait(100)
     const pop = wsBtn.parentElement.querySelector('.ds-popover')
+    const il = d.querySelector('#sg-news .ds-illus'); const ics = getComputedStyle(il)
+    ok('illus: 72px, tinted, masked', ics.width === '72px' && (ics.maskImage || ics.webkitMaskImage).includes('roll-call.svg') && ics.backgroundColor !== 'rgba(0, 0, 0, 0)')
     ok('menu opens', !pop.hidden && wsBtn.getAttribute('aria-expanded') === 'true')
     ok('first item focused', d.activeElement === pop.querySelector('[role^=menuitem]'))
     key('ArrowDown'); ok('arrow down moves', d.activeElement === pop.querySelectorAll('[role^=menuitem]')[1])

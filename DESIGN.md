@@ -213,6 +213,7 @@ Pill for anything you press or read as a label (buttons, badges, toasts). 16px m
 - **Tabs / segmented:** `border-soft` group, 6px items, selected = accent fill with on-accent text. Toggle groups use `aria-pressed`, real tabs `aria-selected`.
 - **Modal:** surface, 16px, shadow-lg, backdrop-in then modal-in (200ms). Esc and backdrop close; scroll locked; labelled. Footer: outline cancel, then the primary or danger action.
 - **Toast:** top-centre pill, ink fill with paper text (danger fill for errors), 3s.
+- **What's new:** a one-off 新功能 modal for about a week after a feature ships: up to 3 notes, each a line illustration beside a bold title and a sentence or two; 不再显示 ticked by default, primary 知道了.
 - **Alert:** inline, 8px, accent-soft default, danger and warn outlined. **Empty state:** serif title, hint, one action. **Skeleton** mirrors final layout; **spinner** only for short waits. **WaitPanel** (`ds-wait`) for waits over ~3s: ensō progress ring, a circle breathing 4s in / 4s out (吸 / 呼), named stages, elapsed vs usual time, one gentle line per breath; it replaces the button that started the work.
 - **Table:** hairline rows, 12px/14px cells, tabular numerals, hover `paper-deep`.
 - **Header:** hairline bottom, graphic logo (h-6), a 1px vertical hairline divider (20px, `border-strong` at 55%) so the lettering mark and the app name don't read as one phrase, then the serif app title, optional nav, right-aligned actions; skip link to main. The logo flips to light in dark mode, including the manual toggle.
@@ -251,6 +252,10 @@ Don't
 - Use caption (uppercase) styling for sentences, or Unicode glyphs in place of icons (Lucide, 16 to 20px, stroke 2).
 - Animate layout, or replay entrances on content people are reading.
 - Use the stamp more than once per view, or for anything minor.
+
+## Illustrations
+
+One-colour line drawings from Koboyo's Original style (koboyo.com/icons; free, no attribution), the set gpgb.app uses, tinted `accent-text` through a CSS mask (`ds-illus`, 48 / 72 / 120px). For feature notes, empty states, onboarding and guide cards. No other illustration sets, filled drawings, emoji or AI pictures in their place. Rules in `DESIGN_SYSTEM.md` under "Illustrations".
 
 ## Decks
 
