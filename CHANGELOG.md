@@ -2,6 +2,9 @@
 
 Versions follow semver while 0.x: **minor** = new components or token changes that may shift appearance, **patch** = fixes. Apps pin with `^0.x.0`.
 
+## 0.7.1
+- Illustration `share-card` (Koboyo person-sending-message): save or share a picture, send to the group. From gpgb-dingke's 出勤图片 note.
+
 ## 0.7.0
 - **`<WhatsNew>`**: a one-off 新功能 modal announcing a feature for a set time (`until`), up to 3 notes each with an illustration; 不再显示 ticked by default, remembered as `gpgb.news.<id>`. New labels `whatsNew`, `dontShowAgain`, `gotIt`. From gpgb-dingke's roster / 签到 announcement.
 - **Illustrations**: `ds-illus` (`-sm` `-lg` `-ink`) and `<Illustration>` tint a one-colour line drawing with `accent-text` through a mask. Source and rules ("Illustrations" in `DESIGN_SYSTEM.md`): Koboyo's Original style, as on gpgb.app. Starter drawings in `assets/illustrations/` (`@vibeuncle/gpgb-ui/illustrations/*`): `roll-call`, `clipboard`.
