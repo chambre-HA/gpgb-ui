@@ -63,6 +63,14 @@ const $$ = s => [...document.querySelectorAll(s)]
     ok('wait: breath cue in zh', w1.querySelector('.ds-wait-cue').textContent === '吸')
     w2.querySelector('button').click(); ok('wait: cancel fires', document.body.dataset.cancelled === '1')
     ok('wait: stages advance with time', await until(() => w1.querySelector('[aria-current=step]')?.textContent !== '一', 4000))
+    // an inline onClose is new on every render: typing must not restart the focus trap, and Esc must call the latest one
+    const fb = $('#fbtn'); fb.focus(); fb.click(); await until(() => $('.ds-modal')?.contains(document.activeElement))
+    const fi = $('#finput'); fi.focus()
+    for (const v of ['a', 'ab']) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(fi, v); fi.dispatchEvent(new Event('input', { bubbles: true })); await wait(80) }
+    ok('typing in a dialog keeps focus', fi.value === 'ab' && document.activeElement === fi)
+    key('Escape'); ok('esc calls the latest onClose', await until(() => !$('.ds-modal')) && document.body.dataset.closedWith === 'ab')
+    ok('dialog restores focus to opener', await until(() => document.activeElement === fb))
+
     localStorage.removeItem('gpgb.news.t1')
     window.mountNews(-1); await wait(150)
     ok('news: past until stays closed', !document.querySelector('.ds-modal'))

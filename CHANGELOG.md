@@ -3,6 +3,7 @@
 Versions follow semver while 0.x: **minor** = new components or token changes that may shift appearance, **patch** = fixes. Apps pin with `^0.x.0`.
 
 ## 0.7.1
+- Fix: typing in a `Modal` or `Sheet` no longer loses focus after each character. The focus trap restarted whenever `onClose` was a new function (any inline one); it now starts only on open. Esc still calls the latest `onClose`.
 - Illustration `share-card` (Koboyo person-sending-message): save or share a picture, send to the group. From gpgb-dingke's 出勤图片 note.
 
 ## 0.7.0

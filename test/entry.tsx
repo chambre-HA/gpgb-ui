@@ -1,12 +1,14 @@
 // Test fixture: mounts the real components so the browser suite can drive them.
 import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Menu, Sheet, ConfirmDialog, Tooltip, Popover, UserMenu, WorkspaceSwitcher } from '../src/index'
+import { Menu, Modal, Sheet, ConfirmDialog, Tooltip, Popover, UserMenu, WorkspaceSwitcher } from '../src/index'
 
 function App() {
   const [sheet, setSheet] = useState(false)
   const [conf, setConf] = useState(false)
   const [ws, setWs] = useState('1')
+  const [form, setForm] = useState(false)
+  const [text, setText] = useState('')
   return (
     <div>
       <Menu label="more" trigger={<button id="mbtn">more</button>}
@@ -14,6 +16,8 @@ function App() {
       <button id="sbtn" onClick={() => setSheet(true)}>sheet</button>
       <Sheet open={sheet} onClose={() => setSheet(false)} title="S" side="bottom"><button id="s1">one</button><button id="s2">two</button></Sheet>
       <ConfirmDialog open={conf} onCancel={() => setConf(false)} onConfirm={() => setConf(false)} title="Delete?" confirmLabel="Delete poster" danger>sure</ConfirmDialog>
+      <button id="fbtn" onClick={() => setForm(true)}>form</button>
+      <Modal open={form} onClose={() => { document.body.dataset.closedWith = text; setForm(false) }} title="F"><input id="finput" value={text} onChange={e => setText(e.target.value)} /></Modal>
       <WorkspaceSwitcher workspaces={[{ id: '1', name: 'A' }, { id: '2', name: 'B' }]} activeId={ws} onSwitch={setWs} />
       <UserMenu name="Ming" onSignOut={() => { document.title = 'signedout' }} />
       <Popover label="p" trigger={<button id="pbtn">pop</button>}>hello</Popover>

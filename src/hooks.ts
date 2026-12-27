@@ -1,11 +1,15 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
 
 /** While `open`: moves focus into `ref`, loops Tab inside it, calls onEscape on Esc, and restores focus on close. */
 export function useFocusTrap(open: boolean, ref: RefObject<HTMLElement | null>, onEscape: () => void) {
+  // the latest onEscape, without restarting the trap: an inline onClose is new on every render, and a restart
+  // moves focus back to the first item (typing in a dialog lost focus after each character)
+  const escape = useRef(onEscape)
+  useEffect(() => { escape.current = onEscape })
   useEffect(() => {
     if (!open) return
     const prev = document.activeElement as HTMLElement | null
@@ -13,7 +17,7 @@ export function useFocusTrap(open: boolean, ref: RefObject<HTMLElement | null>, 
     const items = () => (el ? Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE)) : [])
     ;(items()[0] ?? el)?.focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.stopPropagation(); onEscape(); return }
+      if (e.key === 'Escape') { e.stopPropagation(); escape.current(); return }
       if (e.key !== 'Tab') return
       const list = items()
       if (!list.length) { e.preventDefault(); return }
@@ -23,7 +27,7 @@ export function useFocusTrap(open: boolean, ref: RefObject<HTMLElement | null>, 
     }
     document.addEventListener('keydown', onKey)
     return () => { document.removeEventListener('keydown', onKey); prev?.focus?.() }
-  }, [open, ref, onEscape])
+  }, [open, ref])
 }
 
 /** Closes on outside pointer-down or Esc while `open`. */
