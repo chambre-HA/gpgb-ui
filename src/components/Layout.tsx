@@ -17,9 +17,11 @@ export function PageShell({ header, children, footer, wide }: { header?: ReactNo
   )
 }
 
-/** Single centred card on paper: sign-in, invite, confirmation, not-found. */
-export function CenteredPage({ children }: { children: ReactNode }) {
-  return <div className="ds-page-centered"><main id="main" className="ds-card">{children}</main></div>
+/** Single centred card on paper: sign-in, invite, confirmation, not-found. Pass `header` (a SiteHeader) so these pages have the same brand links as the rest. */
+export function CenteredPage({ header, children }: { header?: ReactNode; children: ReactNode }) {
+  const card = <main id="main" className="ds-card">{children}</main>
+  if (!header) return <div className="ds-page-centered">{card}</div>
+  return <div className="flex min-h-dvh flex-col">{header}<div className="ds-page-centered flex-1" style={{ minHeight: 0 }}>{card}</div></div>
 }
 
 /** The page head, identical in position and type on every page: serif title (36px, 48px from 640px; `small` = 30/36px for detail pages

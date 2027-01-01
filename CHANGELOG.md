@@ -4,6 +4,7 @@ Versions follow semver while 0.x: **minor** = new components or token changes th
 
 ## 0.8.0
 - **`<SiteHeader>` has two links:** the 大道大商 logo opens https://gpgb.app in a new tab, and the title goes to the app's own home (`href`). Before, both were one link to `href`. Every app should now pass `title`; without one, the logo still links to `href` (gpgb.app's own header). New: `PORTAL_URL`, `lang`, `ds-brand-link`, label `portalNewTab`.
+- **`<CenteredPage header>`**: sign-in, invite and other one-card pages can carry the `SiteHeader` too.
 
 ## 0.7.1
 - Fix: typing in a `Modal` or `Sheet` no longer loses focus after each character. The focus trap restarted whenever `onClose` was a new function (any inline one); it now starts only on open. Esc still calls the latest `onClose`.

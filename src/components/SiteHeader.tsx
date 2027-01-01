@@ -31,7 +31,7 @@ export function SiteHeader({ logoSrc, logoAlt = '大道大商', title, nav, acti
         <div className="flex min-w-0 items-center gap-3">
           {menuButton && <div className="md:hidden">{menuButton}</div>}
           {title ? (
-            <div className="flex min-w-0 items-center gap-4">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-4">
               <a href={PORTAL_URL} target="_blank" rel="noopener" aria-label={`${logoAlt} · ${t(lang, 'portalNewTab')}`} className="ds-brand-link shrink-0">{logo}</a>
               <span className="ds-brand-divider" aria-hidden />
               <Link href={href} aria-label={homeLabel} className="ds-brand-link min-w-0"><span className="font-display truncate text-lg text-ink">{title}</span></Link>
