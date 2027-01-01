@@ -8,7 +8,7 @@ export const labels = {
     steps: '步骤', language: '语言', signIn: '登录', signOut: '退出登录', settings: '设置', help: '帮助', workspace: '工作区',
     switchWorkspace: '切换工作区', account: '账户', viewer: '仅查看', copyright: '版权所有',
     breatheIn: '吸', breatheOut: '呼', breatheHint: '等待时，跟着圆圈慢慢呼吸。', waitUsually: '通常', waitLonger: '比平时久一点，仍在进行',
-    whatsNew: '新功能', dontShowAgain: '不再显示', gotIt: '知道了',
+    whatsNew: '新功能', dontShowAgain: '不再显示', gotIt: '知道了', portalNewTab: '所有应用（在新标签页打开）',
   },
   en: {
     cancel: 'Cancel', confirm: 'Confirm', save: 'Save', delete: 'Delete', close: 'Close', retry: 'Try again', back: 'Back', next: 'Next',
@@ -16,7 +16,7 @@ export const labels = {
     steps: 'Steps', language: 'Language', signIn: 'Sign in', signOut: 'Sign out', settings: 'Settings', help: 'Help', workspace: 'Workspace',
     switchWorkspace: 'Switch workspace', account: 'Account', viewer: 'View only', copyright: 'All rights reserved',
     breatheIn: 'in', breatheOut: 'out', breatheHint: 'While you wait, breathe slowly with the circle.', waitUsually: 'usually ', waitLonger: 'taking a little longer than usual, still going',
-    whatsNew: "What's new", dontShowAgain: "Don't show again", gotIt: 'Got it',
+    whatsNew: "What's new", dontShowAgain: "Don't show again", gotIt: 'Got it', portalNewTab: 'all apps (opens in a new tab)',
   },
 } as const
 

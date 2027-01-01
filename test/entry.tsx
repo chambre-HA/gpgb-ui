@@ -48,3 +48,11 @@ import { WhatsNew } from '../src/index'
   const nh = document.createElement('div'); document.body.appendChild(nh)
   createRoot(nh).render(<WhatsNew id="t1" until={Date.now() + ttl} notes={[{ title: '学员：选名字', body: 'b', illustration: '/x.svg' }]} />)
 }
+
+// SiteHeader: with a title, the logo opens gpgb.app in a new tab and the title is the app's home; without one the logo is the home link.
+import { SiteHeader } from '../src/index'
+const hh = document.createElement('div'); hh.id = 'headerhost'; document.body.appendChild(hh)
+createRoot(hh).render(<>
+  <div id="h-app"><SiteHeader logoSrc="/x.png" title="百川归海" href="/home" /></div>
+  <div id="h-portal"><SiteHeader logoSrc="/x.png" homeLabel="大道大商 首页" /></div>
+</>)
